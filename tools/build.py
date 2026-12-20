@@ -108,7 +108,7 @@ NAV = [
   [('events.html#seminars', ('세미나', 'Seminars')), ('events.html#programs', ('교육 프로그램', 'Education programs'))]),
  ('news', 'news.html', ('소식', 'News'), []),
  ('about', 'about.html', ('연구소 소개', 'About Us'),
-  [('about.html#mission', ('미션', 'Mission')), ('people.html', ('교수진', 'Faculty')), ('people.html#researchers', ('연구원', 'Researchers')),
+  [('about.html#mission', ('미션', 'Mission')), ('about.html#director', ('연구소장 인사말', 'Director’s Message')), ('people.html', ('교수진', 'Faculty')), ('people.html#researchers', ('연구원', 'Researchers')),
    ('centers.html', ('산하 센터·협력 기관', 'Centers and Partners')), ('about.html#history', ('연혁', 'History')), ('contact.html', ('연락처·오시는 길', 'Contact and Directions'))]),
 ]
 
@@ -572,7 +572,7 @@ page('about.html', ('연구소 소개', 'About Us'), f'''
     <figure class="figure">{img("opening.jpg", "Joint opening ceremony, December 10, 2024")}{kv("연구소소개_기본정보", "사진 설명", "2024년 12월 10일 연구소 및 산하 센터 합동 개소식", "Joint opening ceremony of the Institute and its centers, December 10, 2024", "figcaption")}</figure>
   </div>
   <ul class="mission" style="margin-top:28px" data-live="mission">{mission}  </ul></section>
-  <section id="director"><h2 class="bar-h">{t("연구소장 인사말", "From the Director")}</h2>
+  <section id="director"><h2 class="bar-h">{t("연구소장 인사말", "Director’s Message")}</h2>
     <div class="two" style="margin-top:18px;grid-template-columns:200px 1fr">
       {img("pi-hur.jpg", "Prof. Jin Hur")}
       <div>{kv("연구소소개_기본정보", "인사말", "퓨처모빌리티연구소는 인천을 대표하는 연구기관이자 산학연 협력의 허브로 성장하는 것을 목표로 합니다. 인천대학교도 미래차 지역 혁신 거점 육성을 위해 학교 차원의 지원을 약속했습니다.",
