@@ -215,7 +215,7 @@
       .sort(function (a, b) { return a._o - b._o; })
       .map(function (r) {
         var id = driveId(r['사진 링크']), alt = r['설명'] ? r['설명'] + (r['설명(영문)'] ? ' (' + r['설명(영문)'] + ')' : '') : '';
-        if (id) return { src: 'https://lh3.googleusercontent.com/d/' + id + '=w2400', fallback: 'https://drive.google.com/thumbnail?id=' + id + '&sz=w2400', alt: alt };
+        if (id) return { id: id, src: 'https://lh3.googleusercontent.com/d/' + id + '=w2400', fallback: 'https://drive.google.com/thumbnail?id=' + id + '&sz=w2400', alt: alt };
         var u = imgUrl(r['사진 링크']);
         return u ? { src: u, alt: alt } : null;
       }).filter(Boolean);

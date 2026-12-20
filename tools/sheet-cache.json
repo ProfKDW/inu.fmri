@@ -1,0 +1,221 @@
+{
+ "홈_메인사진": [
+  {
+   "순서": "1",
+   "사진 링크": "facility.jpg",
+   "설명": "전자기 해석 실습실",
+   "설명(영문)": "Electromagnetic simulation teaching lab",
+   "게시": "Y",
+   "전환 간격(초)": "3",
+   "안내": "note"
+  },
+  {
+   "순서": "2",
+   "사진 링크": "equip.jpg",
+   "설명": "전동기 구동 시험 설비",
+   "설명(영문)": "Motor drive test bench",
+   "게시": "Y",
+   "전환 간격(초)": "",
+   "안내": ""
+  },
+  {
+   "순서": "3",
+   "사진 링크": "eccc-2.jpg",
+   "설명": "자체 개발한 인버터·제어 보드",
+   "설명(영문)": "In-house inverter and controller boards",
+   "게시": "Y",
+   "전환 간격(초)": "",
+   "안내": ""
+  },
+  {
+   "순서": "4",
+   "사진 링크": "https://drive.google.com/file/d/1bCe3VbTZroUgPz-ejSL_tUlxZO7ycuB8/view?usp=drive_link",
+   "설명": "고전압·플라즈마 실험 장치",
+   "설명(영문)": "High-voltage and plasma apparatus",
+   "게시": "Y",
+   "전환 간격(초)": "",
+   "안내": ""
+  },
+  {
+   "순서": "5",
+   "사진 링크": "https://drive.google.com/file/d/1bDkFN-77xRxPJSv3121MrUWe4bRms1nW/view?usp=drive_link",
+   "설명": "해석 서버",
+   "설명(영문)": "Analysis servers",
+   "게시": "Y",
+   "전환 간격(초)": "",
+   "안내": ""
+  }
+ ],
+ "홈_기본정보": [
+  {
+   "항목": "첫 화면 소제목",
+   "내용": "미래 모빌리티의 최첨단 전동화 기술을 선도하는",
+   "내용(영문)": "Leading advanced electrification technology for future mobility"
+  },
+  {
+   "항목": "첫 화면 제목",
+   "내용": "인천대학교\n퓨처모빌리티연구소",
+   "내용(영문)": "INU Future Mobility\nResearch Institute"
+  },
+  {
+   "항목": "첫 화면 설명",
+   "내용": "전동기 설계부터 구동·제어, 전력변환, 전자기 보호까지 전기차·로봇·UAM을 움직이는 전동화 기술을 연구합니다.",
+   "내용(영문)": "From machine design to drive control, power conversion and electromagnetic protection: the electrification technology that moves EVs, robots and UAM."
+  },
+  {
+   "항목": "소개 문장",
+   "내용": "전동기 설계부터 구동·제어, 전력변환, \n고전력 펄스·전자기 보호까지 \n전동화 전주기를 함께 연구합니다.",
+   "내용(영문)": "From machine design to drive and control, \npower conversion, high-power pulse and electromagnetic protection, \nwe research the full electrification chain together."
+  },
+  {
+   "항목": "전주기 제목",
+   "내용": "하나의 연구소에서 잇는\n전동화 전주기",
+   "내용(영문)": "The full electrification chain,\nin one institute"
+  },
+  {
+   "항목": "전주기 설명",
+   "내용": "2024년 12월 정부와 산업계의 지원으로 개소한 전동 구동·미래 모빌리티 대학 연구거점입니다. 전기차, 자율주행차, PAV, UAM, 로봇을 위한 기술을 개발해 산업계로 이전하고, 학부부터 박사과정까지 미래차 R&D 인재를 양성합니다.",
+   "내용(영문)": "Opened in December 2024 with government and industry support, the Institute is a university hub for electric drive systems and future mobility. We develop and transfer technology for EVs, autonomous vehicles, PAV, UAM and robots, and train R&D talent from the undergraduate level through the Ph.D."
+  },
+  {
+   "항목": "마무리 문구",
+   "내용": "전동화 기술로 미래 모빌리티를 앞당기는 인천대학교 퓨처모빌리티연구소가 함께합니다.",
+   "내용(영문)": "Bringing future mobility closer through electrification, at Incheon National University."
+  }
+ ],
+ "참여안내_기본정보": [
+  {
+   "항목": "학생 지원 안내",
+   "내용": "학부연구생, 석사, 박사, 석박통합 과정으로 참여할 수 있습니다. 관심 있는 연구실 책임교수에게 직접 연락해 주세요.",
+   "내용(영문)": "Students join as undergraduate researchers or as M.S., Ph.D. and combined-program students. Please contact the principal investigator of the laboratory you are interested in."
+  },
+  {
+   "항목": "학생 추가 안내",
+   "내용": "학부 3·4학년과 대학원생은 참여기업 현장캠퍼스 교육과 미래차 인력양성 프로그램에도 참여할 수 있습니다.",
+   "내용(영문)": "Undergraduates in years 3–4 and graduate students can also take part in company field-campus education and the future-mobility talent programs."
+  },
+  {
+   "항목": "기업 협력 안내",
+   "내용": "공동연구센터, 정부과제, 위탁·공동 R&D, 인재양성 등 검증된 방식으로 협력합니다. 연구실 구성이 서로 보완적이어서 전동기, 구동, 변환, 보호에 걸친 과제를 하나의 연구소에서 대응할 수 있습니다.",
+   "내용(영문)": "We work with industry and government through proven formats: joint research centers, funded programs, contract and joint R&D, and talent programs. Because the laboratories complement one another, one partner can address machine, drive, converter and protection questions within a single institute."
+  },
+  {
+   "항목": "협력 문의 이메일",
+   "내용": "jinhur@inu.ac.kr",
+   "내용(영문)": ""
+  },
+  {
+   "항목": "소개 문구",
+   "내용": "학생, 기업, 방문자를 위한 참여 안내입니다.",
+   "내용(영문)": "How students, industry partners and visitors can work with the Institute."
+  }
+ ],
+ "연구_기본정보": [
+  {
+   "항목": "연구 분야 소개",
+   "내용": "전동화 시스템은 전동기, 구동 회로, 전력변환, 보호가 하나로 이어져야 완성됩니다. 다섯 연구실이 이 전주기를 네 분야로 나누어 연구합니다.",
+   "내용(영문)": "An electrified system works only when the machine, its drive, the power converter and its protection are designed together. Our five laboratories cover this chain in four areas."
+  },
+  {
+   "항목": "연구실 소개",
+   "내용": "각 연구실은 산업계 또는 국책연구소 경력을 가진 책임교수가 이끌며, 기업 과제를 활발히 수행하고 있습니다.",
+   "내용(영문)": "Each laboratory is led by a professor with industry or national-laboratory experience and an active portfolio of partner-funded projects."
+  }
+ ],
+ "행사_기본정보": [
+  {
+   "항목": "세미나 안내",
+   "내용": "연구소 세미나와 기술 강연 일정은 이곳에 공지됩니다.",
+   "내용(영문)": "Institute seminars and technical talks are announced here."
+  },
+  {
+   "항목": "교육 프로그램 안내",
+   "내용": "이론교육을 바탕으로 참여기업 현장캠퍼스에서 실무와 연계하는 교육 모델을 운영합니다.",
+   "내용(영문)": "Our education model links a theory-based curriculum with practice at partner-company field campuses."
+  },
+  {
+   "항목": "소개 문구",
+   "내용": "세미나와 교육 프로그램 안내입니다.",
+   "내용(영문)": "Seminars and education programs."
+  }
+ ],
+ "연구소소개_기본정보": [
+  {
+   "항목": "미션",
+   "내용": "정부·민간 협력을 기반으로 전동 구동과 미래 모빌리티 기술을 연구하고, 그 기술을 이끌 인재를 길러 냅니다.",
+   "내용(영문)": "We research electric drive and future mobility technology on a foundation of government and industry partnership, and train the people who will lead it."
+  },
+  {
+   "항목": "사진 설명",
+   "내용": "2024년 12월 10일 연구소 및 산하 센터 합동 개소식",
+   "내용(영문)": "Joint opening ceremony of the Institute and its centers, December 10, 2024"
+  },
+  {
+   "항목": "인사말",
+   "내용": "퓨처모빌리티연구소는 인천을 대표하는 연구기관이자 산학연 협력의 허브로 성장하는 것을 목표로 합니다. 인천대학교도 미래차 지역 혁신 거점 육성을 위해 학교 차원의 지원을 약속했습니다.",
+   "내용(영문)": "The Institute aims to grow into a representative research institution of Incheon and a hub of industry–academia–research collaboration. The University has pledged its support for building a regional innovation base in future mobility."
+  },
+  {
+   "항목": "연구소장",
+   "내용": "허진 교수",
+   "내용(영문)": "Prof. Jin Hur"
+  },
+  {
+   "항목": "연구소장 직함",
+   "내용": "연구소장, 인천대학교 대학원장, IEEE Fellow",
+   "내용(영문)": "Institute Director; Dean of the Graduate School; IEEE Fellow"
+  },
+  {
+   "항목": "소개 문구",
+   "내용": "정부·민간 협력 기반의 전동 구동·미래 모빌리티 대학 연구거점",
+   "내용(영문)": "A university research hub for electric drive systems and future mobility"
+  },
+  {
+   "항목": "연구원 안내",
+   "내용": "연구실별 구성원 현황입니다. 개별 소개는 각 연구실 웹사이트에서 볼 수 있습니다.",
+   "내용(영문)": "Members by laboratory. Individual profiles are on each laboratory's website."
+  },
+  {
+   "항목": "센터 소개 문구",
+   "내용": "정부지원 인력양성 센터와 민간지원 연구개발 센터를 운영합니다.",
+   "내용(영문)": "Government-funded talent centers and industry-funded R&D centers."
+  }
+ ],
+ "연구소소개_연락처": [
+  {
+   "항목": "바닥글 주소",
+   "내용": "(22012) 인천광역시 연수구 아카데미로 119 인천대학교 전기공학과",
+   "내용(영문)": "Dept. of Electrical Engineering, Incheon National University, 119 Academy-ro, Yeonsu-gu, Incheon 22012, Korea"
+  },
+  {
+   "항목": "연구소장",
+   "내용": "허진 교수",
+   "내용(영문)": "Prof. Jin Hur"
+  },
+  {
+   "항목": "이메일",
+   "내용": "jinhur@inu.ac.kr",
+   "내용(영문)": ""
+  },
+  {
+   "항목": "전화",
+   "내용": "032-835-8432",
+   "내용(영문)": "+82-32-835-8432"
+  },
+  {
+   "항목": "주소",
+   "내용": "(22012) 인천광역시 연수구 아카데미로 119\n인천대학교 전기공학과",
+   "내용(영문)": "Dept. of Electrical Engineering\nIncheon National University\n119 Academy-ro, Yeonsu-gu, Incheon 22012, Republic of Korea"
+  },
+  {
+   "항목": "학과 사무실",
+   "내용": "8호관 216호\n032-835-8430 / 8922 / 8958",
+   "내용(영문)": "Bldg. 8, Rm 216\n+82-32-835-8430 / 8922 / 8958"
+  },
+  {
+   "항목": "오시는 길",
+   "내용": "연구실은 인천대학교 송도캠퍼스 8호관(EM Lab, IPCL, ECCC)과 9호관(HPP Lab, ECSL)에 있습니다. 방문 전에 해당 연구실로 미리 연락해 주세요.",
+   "내용(영문)": "The laboratories are in Building 8 (EM Lab, IPCL, ECCC) and Building 9 (HPP Lab, ECSL) on the INU Songdo campus. Please contact the laboratory before your visit."
+  }
+ ]
+}

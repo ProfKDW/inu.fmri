@@ -13,6 +13,26 @@ def ver(rel):
 IMG = 'assets/img/'
 BUILT = []
 
+# ---- latest Google Sheet contents, saved every hour by tools/sync_sheet.py (.github/workflows/refresh.yml).
+# The pages are written with these values so the first screen already matches the sheet before live.js reads it.
+import json as _json, re as _re
+_CACHE = ROOT / 'tools' / 'sheet-cache.json'
+SHEET = _json.loads(_CACHE.read_text(encoding='utf-8')) if _CACHE.exists() else {}
+def _ml(s):   # same as live.js ml(): escape, then Alt+Enter or <br> -> line break
+    return _re.sub(r'&lt;br\s*/?&gt;', '<br>', html.escape(str(s or ''), quote=True).replace('\r\n', '\n').replace('\n', '<br>'), flags=_re.I)
+def _biL(ko, en):
+    k = _ml(ko); e = _ml(en) or k
+    return f'<span class="ko">{k}</span><span class="en">{e}</span>'
+def sheet_kv(tab):
+    return {r['항목']: r for r in SHEET.get(tab, []) if r.get('항목') and r.get('내용')}
+def _yes(v): return bool(_re.match(r'^(true|y|yes|o|1|예|게시|v|✓|✔)$', str(v or '').strip(), _re.I))
+def _num(v):
+    d = _re.sub(r'[^\d]', '', str(v or '')); return int(d) if d else 0
+def _drive_id(u):
+    m = _re.search(r'(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})', str(u or ''))
+    return m.group(1) if m else ''
+HERO_W = (960, 1600, 2400)   # photo widths offered to browsers; each picks one for its screen
+
 def ul(items, cls='dash'):
     return f'<ul class="{cls}">' + ''.join(f'<li>{t(k, e)}</li>' for k, e in items) + '</ul>'
 
@@ -57,7 +77,11 @@ def seed(tab, head, row):
     if row not in d['rows']: d['rows'].append(row)
 def kv(tab, key, ko, en, tag='span', attrs=''):
     seed(tab, ['항목', '내용', '내용(영문)'], [key, ko, en])
-    return f'<{tag} data-kv="{tab}:{key}"{attrs}>{t(ko, en)}</{tag}>'
+    r = sheet_kv(tab).get(key)
+    if not r: inner = t(ko, en)
+    elif _re.match(r'^[^@\s]+@[^@\s]+$', r['내용']): inner = html.escape(r['내용'])
+    else: inner = _biL(r['내용'], r.get('내용(영문)'))
+    return f'<{tag} data-kv="{tab}:{key}"{attrs}>{inner}</{tag}>'
 def kvp(tab, key, ko, en):            # a plain value (email, phone) that is the same in both languages
     seed(tab, ['항목', '내용', '내용(영문)'], [key, ko, en])
     return ko
@@ -202,6 +226,7 @@ def page(fn, title, body, active='', crumbs=None, intro=None, introkv=None, intr
 <title data-ko="{tk}" data-en="{te}">{tk}</title>
 {seo_head(fn, tk, title, crumbs, intro)}
 <meta name="theme-color" content="#123E8C">
+{HERO_PRELOAD + chr(10) if fn == "index.html" else ""}<link rel="preconnect" href="https://docs.google.com" crossorigin>
 <link rel="icon" href="assets/img/favicon.ico?v={ver("assets/img/favicon.ico")}" sizes="any">
 <link rel="icon" href="assets/img/favicon.svg?v={ver("assets/img/favicon.svg")}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v={ver("assets/img/apple-touch-icon.png")}">
@@ -247,9 +272,39 @@ def partners():
 lab_cards = ''.join(
     f'<a class="lab" href="lab-{L["id"]}.html">{lhero(L, L["name"][1])}<b>{L["abbr"]}</b><span>{lname(L)}</span><small>{f_name(L)}</small></a>' for L in LABS)
 
-hero_slides = ''.join(
-    f'<img src="{IMG}{f}?v={ver("assets/img/" + f)}" alt="{ko} ({en})"' + (' class="on"' if i == 0 else ' loading="lazy"') + '>'
-    for i, (f, (ko, en)) in enumerate(HERO_SLIDES))
+def hero_items():
+    """Home slideshow photos: the sheet's 메인사진 tab if saved, else HERO_SLIDES in content.py. Returns (items, seconds)."""
+    rows, sec = SHEET.get(TABS['hero']) or [], 0
+    for r in rows:
+        v = _num(r.get('전환 간격(초)'))
+        if v and not sec: sec = v
+    rows = sorted([r for r in rows if _yes(r.get('게시')) and (r.get('사진 링크') or '').strip()],
+                  key=lambda r: _num(r.get('순서')) or 1000 + rows.index(r))
+    out = []
+    for r in rows:
+        link = r['사진 링크'].strip()
+        alt = r.get('설명', '') + (f" ({r['설명(영문)']})" if r.get('설명') and r.get('설명(영문)') else '')
+        did = _drive_id(link)
+        if did:
+            out.append({'id': did, 'alt': alt, 'src': f'https://lh3.googleusercontent.com/d/{did}=w1600',
+                        'srcset': ', '.join(f'https://lh3.googleusercontent.com/d/{did}=w{w} {w}w' for w in HERO_W)})
+        elif _re.match(r'^[\w.-]+\.(jpe?g|png|webp|gif)$', link, _re.I) and (ROOT / IMG / link).exists():
+            out.append({'src': f'{IMG}{link}?v={ver(IMG + link)}', 'alt': alt})
+    if not out:
+        out = [{'src': f'{IMG}{f}?v={ver(IMG + f)}', 'alt': f'{ko} ({en})'} for f, (ko, en) in HERO_SLIDES]
+    return out, max(3, sec or HERO_INTERVAL)
+
+HERO, HERO_SEC = hero_items()
+def _hero_img(it, first):
+    a = f' srcset="{it["srcset"]}" sizes="100vw" data-id="{it["id"]}"' if it.get('id') else ''
+    return (f'<img src="{html.escape(it["src"])}"{a} alt="{html.escape(it["alt"], quote=True)}"'
+            + (' class="on" fetchpriority="high"' if first else ' loading="lazy"') + '>')
+hero_slides = _hero_img(HERO[0], True)   # only the first photo is in the page; hero.js loads the rest one by one
+HERO_DATA = html.escape(_json.dumps([{k: v for k, v in it.items() if k in ('src', 'id', 'alt')} for it in HERO], ensure_ascii=False), quote=True)
+# the first photo starts downloading with the page, before styles and scripts
+HERO_PRELOAD = ('<link rel="preconnect" href="https://lh3.googleusercontent.com">\n'
+                + (f'<link rel="preload" as="image" imagesrcset="{HERO[0]["srcset"]}" imagesizes="100vw" fetchpriority="high">'
+                   if HERO[0].get('id') else f'<link rel="preload" as="image" href="{html.escape(HERO[0]["src"])}" fetchpriority="high">'))
 
 def stator_dots(size=760):
     """Decorative ring of dots in the shape of a motor stator (36 slots), for the dark figures section."""
@@ -307,7 +362,7 @@ figs = ''.join(f'<li class="f{i}"><b data-count="{n}" data-suffix="{sx}">{n}{sx}
 
 page('index.html', ('홈', 'Home'), f'''
 <section class="hero">
-  <div class="slides" data-interval="{HERO_INTERVAL}" aria-roledescription="carousel" aria-label="연구소 사진">{hero_slides}</div>
+  <div class="slides" data-interval="{HERO_SEC}" data-photos="{HERO_DATA}" aria-roledescription="carousel" aria-label="연구소 사진">{hero_slides}</div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-txt">
     <h1>{kv("홈_기본정보", "첫 화면 소제목", "미래 모빌리티의 최첨단 전동화 기술을 선도하는", "Leading advanced electrification technology for future mobility", attrs=' class="l1"')}
