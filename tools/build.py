@@ -94,7 +94,7 @@ def lhero(L, alt='', cls=''):
 def lablinks(ids): return ', '.join(f'<a href="lab-{i}.html">{lab(i)["abbr"]}</a>' for i in ids)
 
 LOGO_HEAD = '<img class="logo-head" src="assets/img/logo/FMRI-logo-stacked-simple.svg?v=' + ver("assets/img/logo/FMRI-logo-stacked-simple.svg") + '" alt="INU FMRI" width="62" height="56">'
-LOGO_CLOSE = '<img class="logo-close" src="assets/img/logo/FMRI-logo-horizontal.svg?v=' + ver("assets/img/logo/FMRI-logo-horizontal.svg") + '" alt="INU FMRI, Incheon National University Future Mobility Research Institute" width="820" height="260">'
+LOGO_CLOSE = '<img class="logo-close" src="assets/img/logo/FMRI-logo-horizontal-outline.svg?v=' + ver("assets/img/logo/FMRI-logo-horizontal-outline.svg") + '" alt="INU FMRI, Incheon National University Future Mobility Research Institute" width="851" height="240">'
 EMBLEM_MARK = '<img class="emblem" src="assets/img/emblem/mark-color.svg?v=' + ver("assets/img/emblem/mark-color.svg") + '" alt="" width="64" height="64">'
 EMBLEM_SEAL = '<img class="emblem" src="assets/img/emblem/seal-color.svg?v=' + ver("assets/img/emblem/seal-color.svg") + '" alt="퓨처모빌리티연구소 엠블럼" width="320" height="320">'
 EMBLEM_SEAL_REV = '<img class="emblem" src="assets/img/emblem/seal-color.svg?v=' + ver("assets/img/emblem/seal-color.svg") + '" alt="" width="320" height="320">'
@@ -126,7 +126,7 @@ DESC = ('인천대학교 퓨처모빌리티연구소: 전기차·로봇·UAM을 
 def header(active):
     return f'''<a class="skip" href="#main">{t("본문으로 건너뛰기", "Skip to main content")}</a>
 <header class="head"><div class="head-in">
-  <a class="brand" href="index.html" aria-label="INU FMRI, 인천대학교 퓨처모빌리티연구소 (Future Mobility Research Institute, Incheon National University)">{LOGO_HEAD}</a>
+  <a class="brand sr-brand" href="index.html">INU FMRI, 인천대학교 퓨처모빌리티연구소 (Future Mobility Research Institute, Incheon National University)</a>
   <nav class="nav" id="nav" aria-label="Main menu"><ul>{nav_html(active)}</ul></nav>
   <div class="head-r">
     <div class="lang" role="group" aria-label="Language">
