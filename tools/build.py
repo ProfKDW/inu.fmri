@@ -93,6 +93,8 @@ def lhero(L, alt='', cls=''):
 
 def lablinks(ids): return ', '.join(f'<a href="lab-{i}.html">{lab(i)["abbr"]}</a>' for i in ids)
 
+LOGO_HEAD = '<img class="logo-head" src="assets/img/logo/FMRI-logo-stacked-simple-white.svg?v=' + ver("assets/img/logo/FMRI-logo-stacked-simple-white.svg") + '" alt="INU FMRI" width="68" height="64">'
+LOGO_CLOSE = '<img class="logo-close" src="assets/img/logo/FMRI-logo-horizontal-white.svg?v=' + ver("assets/img/logo/FMRI-logo-horizontal-white.svg") + '" alt="INU FMRI, Incheon National University Future Mobility Research Institute" width="820" height="260">'
 EMBLEM_MARK = '<img class="emblem" src="assets/img/emblem/mark-color.svg?v=' + ver("assets/img/emblem/mark-color.svg") + '" alt="" width="64" height="64">'
 EMBLEM_SEAL = '<img class="emblem" src="assets/img/emblem/seal-color.svg?v=' + ver("assets/img/emblem/seal-color.svg") + '" alt="퓨처모빌리티연구소 엠블럼" width="320" height="320">'
 EMBLEM_SEAL_REV = '<img class="emblem" src="assets/img/emblem/seal-color.svg?v=' + ver("assets/img/emblem/seal-color.svg") + '" alt="" width="320" height="320">'
@@ -124,9 +126,7 @@ DESC = ('인천대학교 퓨처모빌리티연구소: 전기차·로봇·UAM을 
 def header(active):
     return f'''<a class="skip" href="#main">{t("본문으로 건너뛰기", "Skip to main content")}</a>
 <header class="head"><div class="head-in">
-  <a class="brand" href="index.html">{EMBLEM_MARK}
-    <span><span class="site-name">{t("퓨처모빌리티연구소", "Future Mobility Research Institute")}</span>
-    <span class="site-sub">{t("인천대학교", "Incheon National University")}</span></span></a>
+  <a class="brand" href="index.html" aria-label="INU FMRI, 인천대학교 퓨처모빌리티연구소 (Future Mobility Research Institute, Incheon National University)">{LOGO_HEAD}</a>
   <nav class="nav" id="nav" aria-label="Main menu"><ul>{nav_html(active)}</ul></nav>
   <div class="head-r">
     <div class="lang" role="group" aria-label="Language">
@@ -429,8 +429,7 @@ page('index.html', ('홈', 'Home'), f'''
 
 <section class="closing"><div class="closing-bg" style="background-image:url('{IMG}{HERO_SLIDES[1][0]}')" aria-hidden="true"></div><div class="wrap" data-reveal>
   <div class="close-lock">
-    {EMBLEM_SEAL}
-    <p class="big" aria-label="Future Mobility Research Institute"><span><b>F</b>uture <b>M</b>obility</span><span><b>R</b>esearch <b>I</b>nstitute</span></p>
+    {LOGO_CLOSE}
   </div>
   {kv("홈_기본정보", "마무리 문구", "전동화 기술로 미래 모빌리티를 앞당기는 인천대학교 퓨처모빌리티연구소가 함께합니다.", "Bringing future mobility closer through electrification, at Incheon National University.", "p", ' class="tagline"')}
   <div class="close-btns">
