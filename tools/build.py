@@ -154,6 +154,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap foot-grid">
     <p data-kv="연구소소개_연락처:바닥글 주소">{t("(22012) 인천광역시 연수구 아카데미로 119 인천대학교 전기공학과", "Dept. of Electrical Engineering, Incheon National University, 119 Academy-ro, Yeonsu-gu, Incheon 22012, Korea")}</p>
     <p>{t("전화", "Phone")} <span data-kv="연구소소개_연락처:전화">{t("032-835-8432", "+82-32-835-8432")}</span> <span class="dot">|</span> <a href="mailto:jinhur@inu.ac.kr" data-kv="연구소소개_연락처:이메일">jinhur@inu.ac.kr</a></p>
     <p class="copy">&copy; 2026 {t("인천대학교 퓨처모빌리티연구소", "Future Mobility Research Institute, Incheon National University")}</p>
+    <p class="visits" data-visits hidden>{t('방문자 오늘 <b data-v="today">0</b><span class="dot">|</span>전체 <b data-v="total">0</b>', 'Visitors today <b data-v="today">0</b><span class="dot">|</span>total <b data-v="total">0</b>')}</p>
   </div>
   <ul class="fn">{''.join(f'<li><a href="{h}">{t(*l)}</a></li>' for _, h, l, _s in NAV)}</ul>
 </div></footer>'''
@@ -245,6 +246,7 @@ def page(fn, title, body, active='', crumbs=None, intro=None, introkv=None, intr
 <script src="assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 <script src="assets/js/hero.js?v={ver("assets/js/hero.js")}"></script>
 <script src="assets/js/live.js?v={ver("assets/js/live.js")}"></script>
+<script src="assets/js/visits.js?v={ver("assets/js/visits.js")}" data-site="fmri" data-endpoint="{VISITS_URL}"></script>
 </body>
 </html>
 '''

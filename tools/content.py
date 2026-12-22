@@ -383,6 +383,11 @@ SITE_URL = 'https://fmri.inu.ac.kr'
 NAVER_VERIFY = ''    # 네이버 서치어드바이저 > 사이트 등록 > 소유확인 > HTML 태그
 GOOGLE_VERIFY = ''   # Google Search Console > 속성 추가(URL 접두어) > HTML 태그
 
+# ---------------------------------------------------------------- visitor count (footer: today / total)
+# Web app of the Apps Script project '홈페이지 방문자 카운터' attached to the sheet (확장 프로그램 > Apps Script).
+# Counts are recorded in the sheet tab '방문자수'. Leave empty to hide the line.
+VISITS_URL = 'https://script.google.com/macros/s/AKfycbx3ZthEzVrM2WKEsbFbuOA_D8acsczNWlWNGltBz0-UmN7NcF7SELRd2gDjHccGukvC/exec'
+
 # ---------------------------------------------------------------- live data (Google Sheets)
 # Paste the ID of the shared Google Sheet here (the long code between /d/ and /edit in its address),
 # then run  python3 tools/build.py .  Leave empty to show only the content written in this file.
