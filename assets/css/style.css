@@ -115,7 +115,7 @@ h1.bar-h{font-size:2.25rem}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .figs2{position:absolute;inset:0}
 .figs2 li{position:absolute;width:220px;text-align:center;transform:translate(-50%,-50%)}
-.figs2 .f0{left:12%;top:30%}.figs2 .f1{left:88%;top:30%}.figs2 .f2{left:20%;top:82%}.figs2 .f3{left:80%;top:82%}
+.figs2 .f0{left:12%;top:30%}.figs2 .f1{left:88%;top:30%}.figs2 .f2{left:20%;top:82%}.figs2 .f3{left:80%;top:82%}.figs2 .f4{left:50%;top:50%;width:200px}
 .figs2 b{display:block;font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
 .figs2 li>span{display:block;margin-top:12px;font-size:.92rem;color:rgba(255,255,255,.62)}
 
@@ -465,6 +465,7 @@ html[data-lang="en"] .wbtn{text-transform:uppercase}
   .stator{width:118%;opacity:.55}
   .figs2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:44px 10px}
   .figs2 li{position:static;width:auto;transform:none}
+  .figs2 .f4{grid-column:1/-1;width:auto}
   .orbit{grid-template-columns:1fr 1fr}
   .ring-svg text{font-size:24px}
   .ring-c>span{display:none}

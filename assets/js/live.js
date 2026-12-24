@@ -224,7 +224,7 @@
 
   /* ---------- 메인숫자 (home figures) ---------- */
   function renderFigs(rows) {
-    var list = rows.filter(function (r) { return r['숫자'] && r['설명']; }).slice(0, 4);
+    var list = rows.filter(function (r) { return r['숫자'] && r['설명']; }).slice(0, 5);
     if (!list.length) return;
     each('[data-live="figs"]', function (el) {
       el.innerHTML = list.map(function (r, i) {
