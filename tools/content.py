@@ -347,7 +347,7 @@ PARTNERS = [
  (('국내 대학', 'Universities in Korea'),
   [('인하대학교', 'Inha University')]),
  (('해외 대학 및 연구기관', 'Overseas universities and research institutes'),
-  [('퍼듀대학교', 'Purdue University'), ('테네시대학교', 'University of Tennessee')]),
+  [('퍼듀대학교', 'Purdue University', '대학원생 파견 및 연구 협력', 'Visiting graduate students and research collaboration'), ('테네시대학교', 'University of Tennessee', '대학원생 파견 및 연구 협력', 'Visiting graduate students and research collaboration')]),
 ]
 
 HISTORY = [
