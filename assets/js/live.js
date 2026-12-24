@@ -273,7 +273,10 @@
     if (!groups.length) return;
     each('[data-live="partners"]', function (el) {
       el.innerHTML = groups.map(function (g) {
-        return '<h3>' + bi(g.ko, g.en) + '</h3><ul>' + g.items.map(function (r) { return '<li>' + bi(r['기관명'], r['기관명(영문)']) + '</li>'; }).join('') + '</ul>';
+        return '<div class="pg"><h3>' + bi(g.ko, g.en) + '<span class="pn">' + g.items.length + '</span></h3><ul>' + g.items.map(function (r) {
+          var note = r['비고'] ? '<small>' + bi(r['비고'], r['비고(영문)']) + '</small>' : '';
+          return '<li>' + bi(r['기관명'], r['기관명(영문)']) + note + '</li>';
+        }).join('') + '</ul></div>';
       }).join('');
     });
   }

@@ -270,7 +270,12 @@ def programs():
     return '<ul class="prog" data-live="programs">' + ''.join(f'<li><b>{t(*n)}</b><span>{t(*d)}</span></li>' for n, d in PROGRAMS) + '</ul>'
 
 def partners():
-    return '<div class="partner-line" data-live="partners">' + ''.join(f'<h3>{t(*g)}</h3><ul>' + ''.join(f'<li>{t(*p)}</li>' for p in ps) + '</ul>' for g, ps in PARTNERS) + '</div>'
+    def item(p):
+        note = f'<small>{t(*p[2:4])}</small>' if len(p) > 2 and p[2] else ''
+        return f'<li>{t(*p[:2])}{note}</li>'
+    return '<div class="partner-line" data-live="partners">' + ''.join(
+        f'<div class="pg"><h3>{t(*g)}<span class="pn">{len(ps)}</span></h3><ul>' + ''.join(item(p) for p in ps) + '</ul></div>'
+        for g, ps in PARTNERS) + '</div>'
 
 # ======================================================================== HOME
 lab_cards = ''.join(
