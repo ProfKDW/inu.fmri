@@ -109,7 +109,7 @@ NAV = [
  ('news', 'news.html', ('소식', 'News'), []),
  ('about', 'about.html', ('연구소 소개', 'About Us'),
   [('about.html#mission', ('미션', 'Mission')), ('about.html#director', ('연구소장 인사말', 'Director’s Message')), ('people.html', ('교수진', 'Faculty')), ('people.html#researchers', ('연구원', 'Researchers')),
-   ('centers.html', ('산하 센터·협력 기관', 'Centers and Partners')), ('about.html#history', ('연혁', 'History')), ('contact.html', ('연락처·오시는 길', 'Contact and Directions'))]),
+   ('centers.html', ('산하 센터·협력 기관', 'Centers and Partners')), ('about.html#history', ('연혁', 'History')), ('about.html#ci', ('CI·로고', 'CI and Logos')), ('contact.html', ('연락처·오시는 길', 'Contact and Directions'))]),
 ]
 
 def nav_html(active):
@@ -574,6 +574,34 @@ page('news.html', ('소식', 'News'), f'<div class="page"><div class="wrap" styl
 MISSION = [(('기술', 'Technology'), ('전기차·자율주행차·PAV·UAM을 대상으로 전동 구동 및 자율주행 기술을 개발하고 이전합니다.', 'Develop and transfer electric-drive and autonomous-driving technologies for EVs, autonomous vehicles, PAV and UAM.')), (('인재', 'Talent'), ('학부 3~4학년부터 석·박사까지 R&D 전문인력을 양성하고, 참여기업 현장캠퍼스 교육을 병행합니다.', 'Train R&D professionals from undergraduate years 3–4 through M.S. and Ph.D. level, with field-campus education at partner companies.')), (('네트워크', 'Network'), ('국내 미래자동차 네트워크를 강화하고, 연구와 정책 프로그램 운영으로 글로벌 선도를 지향합니다.', 'Strengthen the domestic future-mobility network and operate research and policy programs toward global leadership.')), (('거점', 'Regional hub'), ('인천 지역 혁신 거점이자 산·학·연 협력 허브 역할을 수행합니다.', 'Serve as a regional innovation base and an industry–academia–research collaboration hub in Incheon.'))]
 for h, d in MISSION: seed('연구소소개_미션', ['제목', '제목(영문)', '설명', '설명(영문)'], [h[0], h[1], d[0], d[1]])
 mission = ''.join(f'<li><b>{t(*h)}</b><p>{t(*d)}</p></li>' for h, d in MISSION)
+# CI logo files: served from the institute's public Google Drive folder "FMRI 로고 최종 (투명 배경)"
+CI_FOLDER = 'https://drive.google.com/drive/folders/1jJ21guDYscZoritwVMEU_yMPuRvYsQcE'
+CI_LOGOS = [  # (file stem, (ko, en), dark preview, png id, svg id)
+ ('FMRI-logo-horizontal', ('가로형', 'Horizontal'), 0, '1FOHDU2c1vZzBNC61kadkbbByfnY-8b3Y', '19rFRW0Sh7Yjnl_4lXGkd4OHbHE0d085p'),
+ ('FMRI-logo-horizontal-outline', ('가로형 (외곽선)', 'Horizontal, outline'), 0, '12-6HTjTa5Y9ve1bdNwQjfm6P97Qu3xCE', '1iovgLZrej_qJ-Ec7PAeTAQJoiJM5168W'),
+ ('FMRI-logo-horizontal-simple', ('가로형 (간략)', 'Horizontal, simple'), 0, '1hWEmbFNblf8CKC402cfMTeO_g-SelnyF', '1GeqxzIUl5UqptDZFR8XnR2L0a0EoYWtQ'),
+ ('FMRI-logo-stacked', ('세로형', 'Stacked'), 0, '1NqRiaoBwQCLY_50ivqR8mCW_lSh8IQPw', '1j6CTpgOPQtcMRYhov7Pilg0_vS6N5pV1'),
+ ('FMRI-logo-stacked-simple', ('세로형 (간략)', 'Stacked, simple'), 0, '1-ZYdZDRKfMFXRpJMkyc2Vfl_ooVm7vLh', '1gZ4ZNxnL7n6kwJYHoefGt1tMVfNoZWd7'),
+ ('FMRI-symbol', ('심볼', 'Symbol'), 0, '10Prs1ai1sv_DC8XmwyYcTUPk4OMUGxr5', '1WN013zDcxWedzhekYHQ_jUtriGMK-C0v'),
+ ('FMRI-logo-horizontal-white', ('가로형 (흰색)', 'Horizontal, white'), 1, '1E5EQkNVtByGcPrO48R27K046GbmuWI2X', '11-Ri_UDtyBaZc0jaJn3jja2BEwsABc-l'),
+ ('FMRI-logo-horizontal-simple-white', ('가로형 간략 (흰색)', 'Horizontal simple, white'), 1, '1JWUhe0wBfrqn8tmCpyUYcCAPyiRIP63k', '1gMx3ypQm7guhlyLAkLCIecd5NA0xSFAg'),
+ ('FMRI-logo-stacked-white', ('세로형 (흰색)', 'Stacked, white'), 1, '14HAaRSYIo498k4lm3LzMXmbchnN7CGVL', '1xXDNslg1JMzV3Y1s6JvwrLIteKwQ9lr4'),
+ ('FMRI-logo-stacked-simple-white', ('세로형 간략 (흰색)', 'Stacked simple, white'), 1, '16Hto4HtXIo2NnLjMeu8TkUtKGUcYO7l_', '1JWKXhkdkBI0GAbSwqOQJ-4gCKkUEMCFH'),
+ ('FMRI-symbol-white', ('심볼 (흰색)', 'Symbol, white'), 1, '1zdvVQ15U4WexvwRX8K1ZLgRJSjEKs-ia', '1D-9ipxjfbquRbqE6maOGXEkMnl6zk2ZU'),
+]
+def _ci_dl(fid): return f'https://drive.google.com/uc?export=download&amp;id={fid}'
+ci_cards = ''.join(
+    f'<li class="ci-card{" dark" if dk else ""}"><div class="ci-pv"><img src="https://lh3.googleusercontent.com/d/{png}=w640" alt="{stem}" loading="lazy"></div>'
+    f'<div class="ci-meta"><b>{t(*nm)}</b><span class="ci-dl"><a href="{_ci_dl(png)}" rel="noopener" aria-label="{stem}.png">PNG</a>'
+    f'<a href="{_ci_dl(svg)}" rel="noopener" aria-label="{stem}.svg">SVG</a></span></div></li>'
+    for stem, nm, dk, png, svg in CI_LOGOS)
+ci_section = f'''
+  <section id="ci"><h2 class="bar-h">{t("CI·로고", "CI and Logos")}</h2>
+    <p style="margin-top:14px;max-width:760px">{t("퓨처모빌리티연구소 로고 파일입니다. 모두 배경이 투명하며, 밝은 배경에는 기본형을, 어두운 배경에는 흰색형을 사용합니다. PNG는 문서·발표 자료용, SVG는 인쇄·확대용입니다.",
+      "Logo files of the Future Mobility Research Institute. All have transparent backgrounds: use the standard versions on light backgrounds and the white versions on dark ones. PNG suits documents and slides; SVG suits print and large formats.")}</p>
+    <ul class="ci-grid">{ci_cards}</ul>
+    <p style="margin-top:22px"><a class="pill" href="{CI_FOLDER}" target="_blank" rel="noopener">{t("전체 파일 폴더 열기", "Open the full folder")} <span aria-hidden="true">↗</span></a></p></section>'''
+
 page('about.html', ('연구소 소개', 'About Us'), f'''
 <div class="page"><div class="wrap">
   <section id="mission"><div class="two">
@@ -590,7 +618,7 @@ page('about.html', ('연구소 소개', 'About Us'), f'''
       <p><b>{kv("연구소소개_기본정보", "연구소장", "허진 교수", "Prof. Jin Hur")}</b><br>{kv("연구소소개_기본정보", "연구소장 직함", "연구소장, 인천대학교 대학원장, IEEE Fellow", "Institute Director; Dean of the Graduate School; IEEE Fellow")}</p></div>
     </div></section>
   <section id="history"><h2 class="bar-h">{t("연혁", "History")}</h2>
-    <ul class="timeline" data-live="history" style="margin-top:16px">{"".join(f"<li><b>{t(*d)}</b><span>{t(*e)}</span></li>" for d, e in reversed(HISTORY))}</ul></section>
+    <ul class="timeline" data-live="history" style="margin-top:16px">{"".join(f"<li><b>{t(*d)}</b><span>{t(*e)}</span></li>" for d, e in reversed(HISTORY))}</ul></section>{ci_section}
 </div></div>''', active='about', crumbs=[], intro=('정부·민간 협력 기반의 전동 구동·미래 모빌리티 대학 연구거점', 'A university research hub for electric drive systems and future mobility'), introkv='연구소소개_기본정보')
 
 # ======================================================================== PEOPLE
