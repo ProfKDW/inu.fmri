@@ -575,7 +575,6 @@ MISSION = [(('기술', 'Technology'), ('전기차·자율주행차·PAV·UAM을 
 for h, d in MISSION: seed('연구소소개_미션', ['제목', '제목(영문)', '설명', '설명(영문)'], [h[0], h[1], d[0], d[1]])
 mission = ''.join(f'<li><b>{t(*h)}</b><p>{t(*d)}</p></li>' for h, d in MISSION)
 # CI logo files: served from the institute's public Google Drive folder "FMRI 로고 최종 (투명 배경)"
-CI_FOLDER = 'https://drive.google.com/drive/folders/1jJ21guDYscZoritwVMEU_yMPuRvYsQcE'
 CI_LOGOS = [  # (file stem, (ko, en), dark preview, png id, svg id)
  ('FMRI-logo-horizontal', ('가로형', 'Horizontal'), 0, '1FOHDU2c1vZzBNC61kadkbbByfnY-8b3Y', '19rFRW0Sh7Yjnl_4lXGkd4OHbHE0d085p'),
  ('FMRI-logo-horizontal-outline', ('가로형 (외곽선)', 'Horizontal, outline'), 0, '12-6HTjTa5Y9ve1bdNwQjfm6P97Qu3xCE', '1iovgLZrej_qJ-Ec7PAeTAQJoiJM5168W'),
@@ -599,8 +598,7 @@ ci_section = f'''
   <section id="ci"><h2 class="bar-h">{t("CI·로고", "CI and Logos")}</h2>
     <p style="margin-top:14px;max-width:760px">{t("퓨처모빌리티연구소 로고 파일입니다. 모두 배경이 투명하며, 밝은 배경에는 기본형을, 어두운 배경에는 흰색형을 사용합니다. PNG는 문서·발표 자료용, SVG는 인쇄·확대용입니다.",
       "Logo files of the Future Mobility Research Institute. All have transparent backgrounds: use the standard versions on light backgrounds and the white versions on dark ones. PNG suits documents and slides; SVG suits print and large formats.")}</p>
-    <ul class="ci-grid">{ci_cards}</ul>
-    <p style="margin-top:22px"><a class="pill" href="{CI_FOLDER}" target="_blank" rel="noopener">{t("전체 파일 폴더 열기", "Open the full folder")} <span aria-hidden="true">↗</span></a></p></section>'''
+    <ul class="ci-grid">{ci_cards}</ul></section>'''
 
 page('about.html', ('연구소 소개', 'About Us'), f'''
 <div class="page"><div class="wrap">
