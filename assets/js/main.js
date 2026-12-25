@@ -80,3 +80,10 @@
   }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
   for (var k = 0; k < items.length; k++) io.observe(items[k]);
 })();
+
+/* Content guard: no right-click menu and no dragging of pictures (form fields excepted) */
+(function () {
+  function field(t) { return t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]'); }
+  document.addEventListener('contextmenu', function (e) { if (!field(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
+})();
