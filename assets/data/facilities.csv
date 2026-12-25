@@ -1,0 +1,6 @@
+"제목","제목(영문)","설명","설명(영문)","연구실","사진 링크"
+"ANSYS 다물리 해석 실습실","ANSYS multiphysics computing lab","설계 워크스테이션 20대와 해석 서버 7대로 전자기·열·CFD·구조 연성 해석을 수행합니다.","Twenty design workstations and seven analysis servers for coupled electromagnetic, thermal, CFD and structural analysis.","ECSL","facility.jpg"
+"전동기·전력변환 시험 설비","Motor and power converter test bench","DC·AC 전원, 전자부하, 전력분석기로 구동 특성과 효율을 평가합니다.","DC and AC supplies, electronic loads and power analyzers for drive characterization and efficiency testing.","IPCL","equip.jpg"
+"로봇 액추에이터 구동 시험","Robotic actuator drive testing","보행로봇 관절과 로봇 핸드용 다축 드라이버를 개발·검증합니다.","Development and validation of multi-axis drives for walking-robot joints and robotic hands.","ECCC","robot-actuator.jpg"
+"고전압·플라즈마 실험 장치","High-voltage and plasma apparatus","부분방전, 플라즈마 방전, EMP 측정을 위한 실험 설비를 자체 구축했습니다.","In-house apparatus for partial discharge, plasma discharge and EMP measurements.","HPP Lab","hpp-setup.jpg"
+"해석 서버","Analysis servers","대규모 전자기장·열 해석을 위한 계산 자원입니다.","Computing resources for large electromagnetic and thermal simulations.","ECSL","servers.jpg"
