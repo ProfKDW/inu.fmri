@@ -1,14 +1,16 @@
-/* Live content from the shared Google Sheet.
+/* Live content from the site's own data files (assets/data/<key>.csv), which the hourly refresh job copies from the shared
+   Google Sheet. Visitors' browsers never contact the sheet.
    The sheet's tabs are named after the site menus (홈_, 참여안내_, 연구_, 행사_, 소식_, 연구소소개_); the names are in
    site-config.js (tabs). "<메뉴>_기본정보" and 연구소소개_연락처 are key-value tabs (항목 / 내용 / 내용(영문)) for the fixed texts;
    the other tabs are lists. Every Korean column may have an English "(영문)" column next to it.
-   If the sheet is not connected or cannot be read, the content already in the page stays as it is. */
+   If a data file is missing or cannot be read, the content already in the page stays as it is. */
 (function () {
   'use strict';
   var C = window.FMRI_CONFIG || {};
-  if (!C.sheetId || !window.fetch) return;
+  if (!C.tabs || !window.fetch) return;
 
-  var BASE = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(C.sheetId) + '/gviz/tq?tqx=out:csv&headers=1&sheet=';
+  var BASE = 'assets/data/', KEYS = {};
+  Object.keys(C.tabs).forEach(function (k) { KEYS[C.tabs[k]] = k; });
   var LABS = C.labs || {};
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -101,7 +103,8 @@
     }).filter(function (o) { return Object.keys(o).some(function (k) { return o[k]; }); });
   }
   function load(tab, required) {
-    return fetch(BASE + encodeURIComponent(tab), { cache: 'no-store' })
+    if (!KEYS[tab]) return Promise.reject(new Error('no data file'));
+    return fetch(BASE + KEYS[tab] + '.csv?v=' + encodeURIComponent(C.dataV || ''), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (t) { var o = objects(parseCSV(t), required); if (!o) throw new Error('bad tab'); return o; });
   }
