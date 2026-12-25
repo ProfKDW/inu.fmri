@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""시트에 적힌 구글 드라이브 사진 링크를 홈페이지 안의 파일로 옮깁니다 (tools/sync_sheet.py가 씀).
-드라이브 링크가 든 칸은 사진을 내려받아 assets/img/sheet-<파일 ID>.<확장자>로 저장하고, 칸 내용을 그 파일 이름으로 바꿉니다.
+"""시트에 적힌 사진 링크를 홈페이지 안의 파일로 옮깁니다 (tools/sync_sheet.py가 씀).
+구글 드라이브 링크가 든 칸은 사진을 내려받아 assets/img/sheet-<파일 ID>.<확장자>로 저장하고, 칸 내용을 그 파일 이름으로 바꿉니다.
+사진·그림·로고 칸에 든 다른 사이트의 사진 주소(예: 예전 홈페이지)도 같은 방식으로 sheet-u<주소 해시>.<확장자>로 옮깁니다.
 그래서 방문자의 브라우저는 구글에서 사진을 받지 않습니다. 내려받지 못한 사진은 링크를 그대로 두어 예전 방식(구글에서 직접)으로 보입니다.
 한 번 받은 파일은 다시 받지 않습니다. 사진을 바꾸려면 드라이브에 새로 올리고 새 링크를 시트에 넣습니다."""
-import io, pathlib, re, urllib.request
+import hashlib, io, pathlib, re, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMG_DIR = ROOT / 'assets' / 'img'
@@ -11,6 +12,8 @@ PREFIX = 'sheet-'
 MAX_SIDE = 1920
 LINK = re.compile(r'^https?://(?:(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)'
                   r'|lh3\.googleusercontent\.com/d/)([\w-]{20,})\S*$')
+IMAGE_COL = re.compile(r'사진|그림|로고|이미지')          # 다른 사이트 주소는 이런 이름의 칸에서만 옮김
+WEB = re.compile(r'^https?://[^\s"<>]+$')
 EXT = {'JPEG': 'jpg', 'PNG': 'png', 'WEBP': 'webp', 'GIF': 'gif'}
 STATS = {'images_ok': 0, 'images_failed': 0}
 _done = {}          # 파일 ID -> 저장한 파일 이름 ('' = 실패)
@@ -23,6 +26,7 @@ except Exception:    # Pillow가 없으면 사진을 옮기지 않고 링크를 
 
 
 def _get(url):
+    url = urllib.parse.quote(url, safe=":/?&=%#+,;@!$'()*~-._")      # 주소에 한글·공백이 있어도 받을 수 있게
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (site-refresh)'})
     return urllib.request.urlopen(req, timeout=90).read()
 
@@ -63,14 +67,14 @@ def _save(fid, data):
     return name
 
 
-def fetch_image(fid):
-    """드라이브 파일 ID의 사진을 assets/img에 두고 파일 이름을 돌려줌. 실패하면 ''."""
+def fetch_image(fid, urls=None):
+    """사진을 assets/img에 두고 파일 이름을 돌려줌. 실패하면 ''. fid: 드라이브 파일 ID(또는 urls와 함께 쓰는 고유 이름)."""
     if fid in _done:
         return _done[fid]
     have = sorted(IMG_DIR.glob(f'{PREFIX}{fid}.*'))
     name = have[0].name if have else ''
     if not name and Image is not None:
-        for url in _sources(fid):
+        for url in (urls or _sources(fid)):
             try:
                 name = _save(fid, _get(url))
             except Exception as ex:
@@ -84,12 +88,16 @@ def fetch_image(fid):
     return name
 
 
-def localize(cell):
-    """칸 내용이 드라이브 사진 링크면 홈페이지 안의 파일 이름으로 바꿔 돌려줌 (아니면 그대로)."""
-    m = LINK.match(str(cell or '').strip())
-    if not m:
+def localize(cell, header=''):
+    """칸 내용이 드라이브 사진 링크(또는 사진 칸의 다른 사이트 사진 주소)면 홈페이지 안의 파일 이름으로 바꿔 돌려줌 (아니면 그대로)."""
+    raw = str(cell or '').strip()
+    m = LINK.match(raw)
+    if m:
+        name = fetch_image(m.group(1))
+    elif IMAGE_COL.search(header or '') and WEB.match(raw):
+        name = fetch_image('u' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:16], [raw])
+    else:
         return cell
-    name = fetch_image(m.group(1))
     if name:
         used.add(name)
         return name

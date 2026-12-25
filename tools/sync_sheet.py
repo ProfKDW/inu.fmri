@@ -52,7 +52,7 @@ def localize_rows(rows):
     pub = head.index('게시') if '게시' in head else -1
     for r in rows[1:]:
         if pub < 0 or (pub < len(r) and _yes(r[pub])):
-            r[:] = [DI.localize(c) for c in r]
+            r[:] = [DI.localize(c, head[i] if i < len(head) else '') for i, c in enumerate(r)]
     return rows
 
 
