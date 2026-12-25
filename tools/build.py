@@ -426,7 +426,7 @@ page('index.html', ('홈', 'Home'), f'''
   <div class="whats-main">
     {news_list(NEWS, 5).replace('class="news"', 'class="news feature"')}
     <div class="whats-two">
-      <div><h3 class="mini-h">{t("예정된 세미나", "Upcoming seminars")}</h3>{seminars(3)}</div>
+      <div><h3 class="mini-h">{t("연구소 기술 세미나", "Institute technical seminars")}</h3>{seminars(3)}</div>
       <div><h3 class="mini-h">{t("교육 프로그램", "Education programs")}</h3>{programs()}</div>
     </div>
   </div>
