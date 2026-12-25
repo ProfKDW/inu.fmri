@@ -399,7 +399,7 @@ VISITS_URL = 'https://script.google.com/macros/s/AKfycbx3ZthEzVrM2WKEsbFbuOA_D8a
 # ---------------------------------------------------------------- live data (Google Sheets)
 # Paste the ID of the shared Google Sheet here (the long code between /d/ and /edit in its address),
 # then run  python3 tools/build.py .  Leave empty to show only the content written in this file.
-SHEET_ID = '11ZqfcTvhqayO6zWBxwPi533ZpMMg_ToL4E4sxR6jH44'
+SHEET_ID = ''   # 시트 주소는 저장소에 적지 않습니다: GitHub Actions 비밀값 SHEET_ID (tools/sync_sheet.py)
 
 # Lab members by program. Used when the sheet is not connected; the "구성원" tab replaces these.
 MEMBERS = {

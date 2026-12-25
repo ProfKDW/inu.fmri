@@ -312,7 +312,7 @@ def _hero_img(it, first):
 hero_slides = _hero_img(HERO[0], True)   # only the first photo is in the page; hero.js loads the rest one by one
 HERO_DATA = html.escape(_json.dumps([{k: v for k, v in it.items() if k in ('src', 'id', 'alt')} for it in HERO], ensure_ascii=False), quote=True)
 # the first photo starts downloading with the page, before styles and scripts
-HERO_PRELOAD = ('<link rel="preconnect" href="https://lh3.googleusercontent.com">\n'
+HERO_PRELOAD = (('<link rel="preconnect" href="https://lh3.googleusercontent.com">\n' if any(it.get('id') for it in HERO) else '')
                 + (f'<link rel="preload" as="image" imagesrcset="{HERO[0]["srcset"]}" imagesizes="100vw" fetchpriority="high">'
                    if HERO[0].get('id') else f'<link rel="preload" as="image" href="{html.escape(HERO[0]["src"])}" fetchpriority="high">'))
 
