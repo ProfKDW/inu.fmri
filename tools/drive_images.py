@@ -37,6 +37,12 @@ def _sources(fid):
             f'https://drive.google.com/thumbnail?id={fid}&sz=w{MAX_SIDE}']
 
 
+def _has_alpha(im):
+    if im.mode in ('RGBA', 'LA'):
+        return im.getchannel('A').getextrema()[0] < 255
+    return im.mode == 'P' and 'transparency' in im.info
+
+
 def _save(fid, data):
     """내려받은 내용이 사진이면 알맞은 크기로 저장하고 파일 이름을 돌려줌. 사진이 아니면 ''."""
     try:
@@ -46,6 +52,8 @@ def _save(fid, data):
     ext = EXT.get(im.format or '')
     if not ext:
         return ''
+    if ext == 'png' and not _has_alpha(im):   # 투명한 곳이 없는 PNG(대개 사진)는 용량이 작은 JPEG로 저장
+        ext = 'jpg'
     name = f'{PREFIX}{fid}.{ext}'
     out = IMG_DIR / name
     if ext == 'gif':                       # 움직이는 그림일 수 있어 그대로 저장
