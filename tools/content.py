@@ -299,10 +299,10 @@ FACULTY = [
 # ---------------------------------------------------------------- news (newest first)
 # (thumbnail in assets/img, date (ko, en), title (ko, en), summary (ko, en))
 NEWS = [
- ('pi-hur.jpg', ('2026년 12월 25일', 'December 25, 2026'),
-  ('허진 교수, 2027년도 대한전기학회 부회장 및 부문회장 선임', 'Prof. Jin Hur named KIEE Vice President and Society President for 2027'),
-  ('연구소장 허진 교수가 2027년도 대한전기학회 부회장 및 부문회장으로 선임되었습니다.',
-   'Institute Director Prof. Hur will serve as Vice President and Society President of the Korean Institute of Electrical Engineers in 2027.')),
+ ('pi-hur.jpg', ('2026년 12월 11일', 'December 11, 2026'),
+  ('허진 교수, 2027년도 대한전기학회 부회장·전기기기 및 에너지변환시스템부문회장 선임', 'Prof. Jin Hur named KIEE Vice President and President of its Electrical Machinery and Energy Conversion Systems Society for 2027'),
+  ('연구소장 허진 교수가 2027년도 대한전기학회 부회장 및 전기기기 및 에너지변환시스템부문회장으로 선임되었습니다.',
+   'Institute Director Prof. Hur will serve in 2027 as Vice President of the Korean Institute of Electrical Engineers and President of its Electrical Machinery and Energy Conversion Systems Society.')),
  ('eccc-2.jpg', ('2026년', '2026'),
   ('ECCC 이성재 연구원, ICEMS 2026 우수논문상 수상', 'ECCC researcher Sungjae Lee receives ICEMS 2026 Outstanding Paper Award'),
   ('전기에너지변환 회로 및 제어 연구실은 ICEMS 2025(김남수)에 이어 2년 연속 우수논문상을 받았습니다.',
