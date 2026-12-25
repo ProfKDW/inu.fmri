@@ -591,7 +591,7 @@ CI_LOGOS = [  # (file stem, (ko, en), dark preview, png id, svg id)
 ]
 def _ci_dl(fid): return f'https://drive.google.com/uc?export=download&amp;id={fid}'
 ci_cards = ''.join(
-    f'<li class="ci-card{" dark" if dk else ""}"><div class="ci-pv"><img src="https://lh3.googleusercontent.com/d/{png}" alt="{stem}" loading="lazy"></div>'
+    f'<li class="ci-card{" ci-dark" if dk else ""}"><div class="ci-pv"><img src="https://lh3.googleusercontent.com/d/{png}" alt="{stem}" loading="lazy"></div>'
     f'<div class="ci-meta"><b>{t(*nm)}</b><span class="ci-dl"><a href="{_ci_dl(png)}" rel="noopener" aria-label="{stem}.png">PNG</a>'
     f'<a href="{_ci_dl(svg)}" rel="noopener" aria-label="{stem}.svg">SVG</a></span></div></li>'
     for stem, nm, dk, png, svg in CI_LOGOS)
