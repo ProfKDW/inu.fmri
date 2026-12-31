@@ -345,13 +345,19 @@ PARTNERS = [
  (('지원 기관', 'Funding and supporting bodies'),
   [('과학기술정보통신부', 'Ministry of Science and ICT'), ('정보통신기획평가원 (IITP)', 'IITP'), ('한국산업기술진흥원 (KIAT)', 'KIAT'), ('인천광역시', 'Incheon Metropolitan City'), ('인천테크노파크', 'Incheon TechnoPark')]),
  (('연구전문기관', 'Research institutes'),
-  [('한국자동차연구원 (KATECH)', 'Korea Automotive Technology Institute (KATECH)'), ('한국전자기술연구원 (KETI)', 'Korea Electronics Technology Institute (KETI)')]),
+  [('한국자동차연구원 (KATECH)', 'Korea Automotive Technology Institute (KATECH)'), ('한국전자기술연구원 (KETI)', 'Korea Electronics Technology Institute (KETI)'), ('대구기계부품연구원 (DMI)', 'Daegu Mechatronics & Materials Institute (DMI)')]),
  (('국내외 기업', 'Industry partners'),
   [('지엠비코리아㈜', 'GMB Korea'), ('㈜다보코퍼레이션', 'Dabo Corporation'), ('현대자동차㈜', 'Hyundai Motor Company'), ('현대케피코', 'Hyundai KEFICO'), ('동보', 'Dongbo'), ('MDS테크', 'MDS Tech'), ('미림씨스콘', 'Mirim Syscon')]),
  (('국내 대학', 'Universities in Korea'),
   [('인하대학교', 'Inha University')]),
  (('해외 대학 및 연구기관', 'Overseas universities and research institutes'),
   [('퍼듀대학교', 'Purdue University', '대학원생 파견 및 연구 협력', 'Visiting graduate students and research collaboration'), ('테네시대학교', 'University of Tennessee', '대학원생 파견 및 연구 협력', 'Visiting graduate students and research collaboration')]),
+]
+
+# 대외협력·행정 (people page). (name ko, name en), (title ko, title en)
+STAFF = [
+ (('최종헌', 'Jong-Heon Choi'), ('산학중점교수', 'Industry-University Cooperation Professor')),
+ (('한미현', 'Mi-Hyun Han'), ('연구원', 'Researcher')),
 ]
 
 HISTORY = [
