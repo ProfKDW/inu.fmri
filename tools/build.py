@@ -632,8 +632,9 @@ people = ''.join(
 rows = ''.join(f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{f_name(L)}</td><td>{f_total(L)}</td><td>{f_comp(L)}</td><td>{f_web(L)}</td></tr>' for L in LABS)
 people += ''.join(
     f'<div class="person">{img(p, n[1]) if p else f"<div class=\"ph\" aria-hidden=\"true\">{n[0][0]}</div>"}<h3>{t(*n)}</h3><p class="r">{t(*r)}</p>'
-    + (f'<p class="cv">{t(cv(bio[0]), cv(bio[1]))}</p>' if bio[0] else '') + '</div>'
-    for p, n, r, bio in EXTRA_FACULTY)
+    + (f'<p class="cv">{t(cv(bio[0]), cv(bio[1]))}</p>' if bio[0] else '')
+    + f'<p class="c"><a href="mailto:{m}">{m}</a><br>{t(*loc)}</p></div>'
+    for p, n, r, bio, m, loc in EXTRA_FACULTY)
 _sum = {k: sum(m[k] for m in MEMBERS.values()) for k in ('phd', 'ms', 'ug')}
 _all = sum(_sum.values())
 _ck = ", ".join(f"{l} {_sum[k]}명" for k, l in [("phd", "박사과정"), ("ms", "석사과정"), ("ug", "학부연구생")] if _sum[k])

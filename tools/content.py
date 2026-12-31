@@ -355,9 +355,10 @@ PARTNERS = [
 ]
 
 # Faculty without a laboratory of their own (people page, after the lab PIs).
-# (photo file in assets/img or '', (name ko, name en), (title ko, title en), (bio ko, bio en))
+# (photo file in assets/img or '', (name ko, name en), (title ko, title en), (bio ko, bio en), email, (office ko, office en))
 EXTRA_FACULTY = [
- ('', ('최종헌 교수', 'Prof. Jong-Heon Choi'), ('산학중점교수', 'Industry-University Cooperation Professor'), ('', '')),
+ ('pi-jhchoi.jpg', ('최종헌 교수', 'Prof. Jong-Heon Choi'), ('산학중점교수', 'Industry-University Cooperation Professor'), ('', ''),
+  'jh.choi@inu.ac.kr', ('9호관 지역지능화센터', 'Bldg. 9, Regional Intelligence Center')),
 ]
 
 HISTORY = [
