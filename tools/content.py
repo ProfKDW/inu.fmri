@@ -194,7 +194,7 @@ LABS = [
        ('유냉식 전동기 시험환경: 구동전동기, 다이나모, 오일 칠러', 'Oil-cooled motor bench: traction motor, dynamometer and oil chiller'),
        ('BEMF·기계손실·부하시험 (20~30 °C, 110~120 °C)', 'BEMF, mechanical-loss and load tests at 20–30 °C and 110–120 °C')],
   loc=('9호관 421호', 'Bldg. 9, Rm 421'), tel='8965', mail='dwkang@inu.ac.kr',
-  web=('www.ecs-lab.co.kr', 'http://www.ecs-lab.co.kr'), hero='lab-ecsl.jpg'),
+  web=('ecsl.inu.ac.kr', 'https://ecsl.inu.ac.kr'), hero='lab-ecsl.jpg'),
 ]
 
 
@@ -413,5 +413,5 @@ MEMBERS = {
  'ipcl': dict(phd=2, ms=6, ug=4, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
  'eccc': dict(phd=3, ms=5, ug=4, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
  'hpp':  dict(phd=0, ms=3, ug=8, note=('', '')),
- 'ecsl': dict(phd=4, ms=6, ug=5, note=('', '')),
+ 'ecsl': dict(phd=4, ms=5, ug=4, note=('', '')),
 }
