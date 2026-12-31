@@ -188,7 +188,7 @@
       var sel = function (f) { return '[data-live-lab="' + k + '"][data-live-field="' + f + '"]'; };
       if (r['이름']) each(sel('name'), function (el) { el.innerHTML = bi(r['이름'] + ' 교수', 'Prof. ' + (r['이름(영문)'] || r['이름'])); });
       if (r['직위']) each(sel('title'), function (el) { el.innerHTML = bi(r['직위'], r['직위(영문)']); });
-      if (r['약력']) each(sel('bio'), function (el) { el.innerHTML = bi(r['약력'], r['약력(영문)']); });
+      if (r['약력']) each(sel('bio'), function (el) { el.innerHTML = biL(r['약력'], r['약력(영문)']); });
       if (r['위치']) each(sel('loc'), function (el) { el.innerHTML = bi(r['위치'], r['위치(영문)']); });
       if (r['전화']) each(sel('phone'), function (el) { el.innerHTML = bi(r['전화'], phoneEn(r['전화'])); });
       if (/^[^@\s]+@[^@\s]+$/.test(r['이메일'])) each(sel('email'), function (el) { el.textContent = r['이메일']; el.href = 'mailto:' + r['이메일']; });
