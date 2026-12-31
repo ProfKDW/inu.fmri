@@ -413,5 +413,5 @@ MEMBERS = {
  'ipcl': dict(phd=2, ms=6, ug=4, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
  'eccc': dict(phd=3, ms=5, ug=4, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
  'hpp':  dict(phd=0, ms=3, ug=8, note=('', '')),
- 'ecsl': dict(phd=4, ms=5, ug=4, note=('', '')),
+ 'ecsl': dict(phd=4, ms=6, ug=4, note=('', '')),
 }
