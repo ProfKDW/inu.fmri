@@ -239,13 +239,41 @@
   function renderFigs(rows) {
     var list = rows.filter(function (r) { return r['숫자'] && r['설명']; }).slice(0, 5);
     if (!list.length) return;
-    each('[data-live="figs"]', function (el) {
-      el.innerHTML = list.map(function (r, i) {
-        var n = String(r['숫자']).trim(), sx = String(r['뒤에 붙는 글자'] || '').trim(), isNum = /^\d+$/.test(n);
-        return '<li class="f' + i + '"><b' + (isNum ? ' data-count="' + esc(n) + '" data-suffix="' + esc(sx) + '"' : '') + '>' + esc(n + sx) + '</b>' +
-          '<span>' + bi(r['설명'], r['설명(영문)']) + '</span></li>';
-      }).join('');
-    });
+    function draw(auto) {
+      each('[data-live="figs"]', function (el) {
+        var old = el.querySelectorAll('li b');
+        el.innerHTML = list.map(function (r, i) {
+          var n = String(r['숫자']).trim(), sx = String(r['뒤에 붙는 글자'] || '').trim();
+          if (isAuto(n)) {   /* "자동": counted from the other tabs */
+            var v = autoFig(r['설명'], auto);
+            n = v == null ? (old[i] ? String(old[i].getAttribute('data-count') || old[i].textContent) : '') : String(v);
+          }
+          var isNum = /^\d+$/.test(n);
+          return '<li class="f' + i + '"><b' + (isNum ? ' data-count="' + esc(n) + '" data-suffix="' + esc(sx) + '"' : '') + '>' + esc(n + sx) + '</b>' +
+            '<span>' + bi(r['설명'], r['설명(영문)']) + '</span></li>';
+        }).join('');
+      });
+    }
+    if (!list.some(function (r) { return isAuto(r['숫자']); })) return draw({});
+    var auto = {}, jobs = [
+      load(T.members, ['연구실']).then(function (m) {
+        auto.labs = m.filter(function (r) { var k = labKey(r['연구실']); return k && k !== 'inst'; }).length;
+        auto.students = m.reduce(function (a, r) { return a + num(r['박사과정']) + num(r['석사과정']) + num(r['학부연구생']) + num(r['학생연구원']); }, 0);
+      }),
+      load(T.faculty, ['연구실', '이름']).then(function (f) { auto.faculty = f.filter(function (r) { return r['이름']; }).length + (C.extraFaculty || 0); }),
+      load(T.centers, ['센터명']).then(function (c) { auto.centers = c.filter(function (r) { return r['센터명']; }).length; }),
+      load(T.partners, ['기관명']).then(function (p) { auto.partners = p.filter(function (r) { return r['기관명']; }).length; })
+    ].map(function (p) { return p.catch(function () {}); });
+    Promise.all(jobs).then(function () { draw(auto); });
+  }
+  function isAuto(v) { return /^(자동|auto)$/i.test(String(v || '').trim()); }
+  function autoFig(label, a) {
+    label = String(label || '');
+    if (/연구실/.test(label)) return a.labs;
+    if (/센터/.test(label)) return a.centers;
+    if (/인력|연구원|구성원/.test(label)) return a.students == null || a.faculty == null ? null : a.students + a.faculty;
+    if (/기관/.test(label)) return a.partners;
+    return null;
   }
 
   /* ---------- 연혁 (history) ---------- */
