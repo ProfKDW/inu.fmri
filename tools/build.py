@@ -38,7 +38,9 @@ def ul(items, cls='dash'):
 
 def img(name, alt='', cls='', lazy=True):
     c = f' class="{cls}"' if cls else ''
-    return f'<img{c} src="{IMG}{name}" alt="{html.escape(alt, quote=True)}"{" loading=\"lazy\"" if lazy else ""}>'
+    f = ROOT / 'assets/img' / name   # version tag: a replaced picture shows at once
+    v = '?v=' + hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else ''
+    return f'<img{c} src="{IMG}{name}{v}" alt="{html.escape(alt, quote=True)}"{" loading=\"lazy\"" if lazy else ""}>'
 
 def lab(i): return next(x for x in LABS if x['id'] == i)
 def lf(lab, field, inner, tag='span', attrs=''):
