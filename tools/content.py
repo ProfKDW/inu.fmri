@@ -290,8 +290,8 @@ FACULTY = [
    'Ph.D., GIST<br>Former Senior Researcher, Korea Electrotechnology Research Institute (KERI)'),
   'woojm@inu.ac.kr', 'hpp'),
  ('pi-kang.jpg', ('강동우', 'Dong-Woo Kang'), ('부교수', 'Associate Professor'),
-  ('한양대학교 공학박사<br>IEEE Senior<br>前 계명대학교 부교수<br>前 삼성전자 모터선행개발그룹<br>前 Siemens AG (Germany Nürnberg)',
-   'Ph.D., Hanyang University<br>IEEE Senior<br>Former Associate Professor, Keimyung University<br>Formerly Samsung Electronics, Advanced Motor Development Group<br>Formerly Siemens AG (Germany Nürnberg)'),
+  ('한양대학교 공학박사<br>IEEE Senior Member<br>前 계명대학교 부교수<br>前 삼성전자 모터선행개발그룹<br>前 Siemens AG (Germany Nürnberg)',
+   'Ph.D., Hanyang University<br>IEEE Senior Member<br>Former Associate Professor, Keimyung University<br>Formerly Samsung Electronics, Advanced Motor Development Group<br>Formerly Siemens AG (Germany Nürnberg)'),
   'dwkang@inu.ac.kr', 'ecsl'),
 ]
 
