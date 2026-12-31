@@ -307,6 +307,9 @@ html[data-lang="en"] .wbtn{text-transform:uppercase}
 .person h3{font-size:1.06rem;color:var(--link)}
 .person .r{font-size:.86rem;margin:4px 0 0}
 .person p{font-size:.84rem;color:var(--muted);margin:8px auto 0;max-width:22em;line-height:1.5}
+.person p.cv{display:table;text-align:left;max-width:100%;margin:10px auto 0}
+.cv .ln{display:block;padding-left:.85em;text-indent:-.85em}
+.cv .ln::before{content:"·";display:inline-block;width:.85em;text-indent:0;text-align:center}
 .person .c{font-size:.84rem;margin-top:8px;line-height:1.6}
 
 .mission{border-top:2px solid var(--ink)}

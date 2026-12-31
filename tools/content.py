@@ -368,11 +368,11 @@ HISTORY = [
 ]
 
 FACILITIES = [
- ('facility.jpg', ('ANSYS 다물리 해석 실습실', 'ANSYS multiphysics computing lab'), ('설계 워크스테이션 20대와 해석 서버 7대로 전자기·열·CFD·구조 연성 해석을 수행합니다.', 'Twenty design workstations and seven analysis servers for coupled electromagnetic, thermal, CFD and structural analysis.'), 'ecsl'),
- ('equip.jpg', ('전동기·전력변환 시험 설비', 'Motor and power converter test bench'), ('DC·AC 전원, 전자부하, 전력분석기로 구동 특성과 효율을 평가합니다.', 'DC and AC supplies, electronic loads and power analyzers for drive characterization and efficiency testing.'), 'ipcl'),
- ('robot-actuator.jpg', ('로봇 액추에이터 구동 시험', 'Robotic actuator drive testing'), ('보행로봇 관절과 로봇 핸드용 다축 드라이버를 개발·검증합니다.', 'Development and validation of multi-axis drives for walking-robot joints and robotic hands.'), 'eccc'),
- ('hpp-setup.jpg', ('고전압·플라즈마 실험 장치', 'High-voltage and plasma apparatus'), ('부분방전, 플라즈마 방전, EMP 측정을 위한 실험 설비를 자체 구축했습니다.', 'In-house apparatus for partial discharge, plasma discharge and EMP measurements.'), 'hpp'),
- ('servers.jpg', ('해석 서버', 'Analysis servers'), ('대규모 전자기장·열 해석을 위한 계산 자원입니다.', 'Computing resources for large electromagnetic and thermal simulations.'), 'ecsl'),
+ ('facility.jpg', ('ANSYS 다물리 해석 실습실', 'ANSYS multiphysics computing lab'), ('설계 워크스테이션 20대, 해석 서버 7대 기반 전자기·열·CFD·구조 연성 해석', 'Twenty design workstations and seven analysis servers for coupled electromagnetic, thermal, CFD and structural analysis.'), 'ecsl'),
+ ('equip.jpg', ('전동기·전력변환 시험 설비', 'Motor and power converter test bench'), ('DC·AC 전원, 전자부하, 전력분석기 기반 구동 특성·효율 평가', 'DC and AC supplies, electronic loads and power analyzers for drive characterization and efficiency testing.'), 'ipcl'),
+ ('robot-actuator.jpg', ('로봇 액추에이터 구동 시험', 'Robotic actuator drive testing'), ('보행로봇 관절·로봇 핸드용 다축 드라이버 개발 및 검증', 'Development and validation of multi-axis drives for walking-robot joints and robotic hands.'), 'eccc'),
+ ('hpp-setup.jpg', ('고전압·플라즈마 실험 장치', 'High-voltage and plasma apparatus'), ('부분방전·플라즈마 방전·EMP 측정용 자체 구축 실험 설비', 'In-house apparatus for partial discharge, plasma discharge and EMP measurements.'), 'hpp'),
+ ('servers.jpg', ('해석 서버', 'Analysis servers'), ('대규모 전자기장·열 해석용 계산 자원', 'Computing resources for large electromagnetic and thermal simulations.'), 'ecsl'),
 ]
 
 STAGE_IMG = ['em-1.jpg', 'eccc-3.jpg', 'ipcl-3.jpg', 'hpp-1.jpg']

@@ -621,14 +621,18 @@ page('about.html', ('연구소 소개', 'About Us'), f'''
 </div></div>''', active='about', crumbs=[], intro=('정부·민간 협력 기반의 전동 구동·미래 모빌리티 대학 연구거점', 'A university research hub for electric drive systems and future mobility'), introkv='연구소소개_기본정보')
 
 # ======================================================================== PEOPLE
+def cv(s):
+    """Career lines: one item per line."""
+    return ''.join(f'<span class="ln">{x.strip()}</span>' for x in s.split('<br>') if x.strip())
+
 people = ''.join(
     f'<div class="person">{pimg(p, n[1], lid)}<h3>{f_name(lab(lid))}</h3><p class="r">{f_title(lab(lid))}<br><a href="lab-{lid}.html">{lab(lid)["abbr"]}</a></p>'
-    f'{lf(lid, "bio", t(*bio), "p")}<p class="c">{f_mail(lab(lid))}<br>{f_phone(lab(lid))}<br>{f_loc(lab(lid))}</p></div>'
+    f'{lf(lid, "bio", t(cv(bio[0]), cv(bio[1])), "p", " class=\"cv\"")}<p class="c">{f_mail(lab(lid))}<br>{f_phone(lab(lid))}<br>{f_loc(lab(lid))}</p></div>'
     for p, n, r, bio, m, lid in FACULTY)
 rows = ''.join(f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{f_name(L)}</td><td>{f_total(L)}</td><td>{f_comp(L)}</td><td>{f_web(L)}</td></tr>' for L in LABS)
 people += ''.join(
     f'<div class="person">{img(p, n[1]) if p else f"<div class=\"ph\" aria-hidden=\"true\">{n[0][0]}</div>"}<h3>{t(*n)}</h3><p class="r">{t(*r)}</p>'
-    + (f'<p>{t(*bio)}</p>' if bio[0] else '') + '</div>'
+    + (f'<p class="cv">{t(cv(bio[0]), cv(bio[1]))}</p>' if bio[0] else '') + '</div>'
     for p, n, r, bio in EXTRA_FACULTY)
 page('people.html', ('교수진', 'Faculty'), f'''
 <div class="page"><div class="wrap">

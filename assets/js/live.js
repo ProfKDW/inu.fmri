@@ -27,6 +27,8 @@
   }
   function ml(s) { return esc(s).replace(/\r?\n/g, '<br>').replace(/&lt;br\s*\/?&gt;/gi, '<br>'); }   /* line breaks: Alt+Enter or <br> */
   function biL(ko, en) { var k = ml(ko), e = ml(en || '') || k; return '<span class="ko">' + k + '</span><span class="en">' + e + '</span>'; }
+  function lns(s) { return String(s || '').split(/\r?\n|<br\s*\/?>/i).map(function (x) { x = x.trim(); return x ? '<span class="ln">' + esc(x) + '</span>' : ''; }).join(''); }   /* one item per line */
+  function biLn(ko, en) { var k = lns(ko), e = lns(en) || k; return '<span class="ko">' + k + '</span><span class="en">' + e + '</span>'; }
   function labs(v) {   /* "EM Lab, ECSL" -> lab links */
     return String(v || '').split(/[,·\/]/).map(function (x) { var k = labKey(x); return k && k !== 'inst' ? '<a href="lab-' + k + '.html">' + esc((LABS[k] || {}).abbr || x.trim()) + '</a>' : ''; })
       .filter(Boolean).join(', ');
@@ -188,7 +190,7 @@
       var sel = function (f) { return '[data-live-lab="' + k + '"][data-live-field="' + f + '"]'; };
       if (r['이름']) each(sel('name'), function (el) { el.innerHTML = bi(r['이름'] + ' 교수', 'Prof. ' + (r['이름(영문)'] || r['이름'])); });
       if (r['직위']) each(sel('title'), function (el) { el.innerHTML = bi(r['직위'], r['직위(영문)']); });
-      if (r['약력']) each(sel('bio'), function (el) { el.innerHTML = biL(r['약력'], r['약력(영문)']); });
+      if (r['약력']) each(sel('bio'), function (el) { el.innerHTML = biLn(r['약력'], r['약력(영문)']); el.classList.add('cv'); });
       if (r['위치']) each(sel('loc'), function (el) { el.innerHTML = bi(r['위치'], r['위치(영문)']); });
       if (r['전화']) each(sel('phone'), function (el) { el.innerHTML = bi(r['전화'], phoneEn(r['전화'])); });
       if (/^[^@\s]+@[^@\s]+$/.test(r['이메일'])) each(sel('email'), function (el) { el.textContent = r['이메일']; el.href = 'mailto:' + r['이메일']; });
