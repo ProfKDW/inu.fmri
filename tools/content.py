@@ -274,8 +274,8 @@ MODELS = [
 
 FACULTY = [
  ('pi-hur.jpg', ('허진', 'Jin Hur'), ('연구소장, 교수', 'Institute Director, Professor'),
-  ('IEEE Fellow (2022)<br>인천대학교 대학원장<br>前 KETI 연구센터장<br>前 울산대학교 교수<br>前 Texas A&M 박사후연구원',
-   'IEEE Fellow (2022)<br>Dean of the Graduate School, Incheon National University<br>Former Center Head, KETI<br>Former Professor, University of Ulsan<br>Former Postdoctoral Researcher, Texas A&M University'),
+  ('한양대학교 공학박사<br>IEEE Fellow<br>인천대학교 대학원장<br>前 울산대학교 교수<br>前 KETI 연구센터장<br>前 Texas A&M 박사후연구원',
+   'Ph.D., Hanyang University<br>IEEE Fellow<br>Dean of the Graduate School, Incheon National University<br>Former Professor, University of Ulsan<br>Former Center Head, KETI<br>Former Postdoctoral Researcher, Texas A&M University'),
   'jinhur@inu.ac.kr', 'em'),
  ('pi-youn.jpg', ('윤한신', 'Han-Shin Youn'), ('부교수', 'Associate Professor'),
   ('KAIST 공학박사<br>前 현대자동차 전력변환제어 설계팀 책임연구원<br>前 효성중공업 풍력 PCS 연구원',
@@ -290,8 +290,8 @@ FACULTY = [
    'Ph.D., GIST<br>Former Senior Researcher, Korea Electrotechnology Research Institute (KERI)'),
   'woojm@inu.ac.kr', 'hpp'),
  ('pi-kang.jpg', ('강동우', 'Dong-Woo Kang'), ('부교수', 'Associate Professor'),
-  ('IEEE Senior Member<br>前 계명대학교 부교수<br>前 삼성전자 모터선행개발그룹<br>前 Siemens AG (Germany Nürnberg)',
-   'IEEE Senior Member<br>Former Associate Professor, Keimyung University<br>Formerly Samsung Electronics, Advanced Motor Development Group<br>Formerly Siemens AG (Germany Nürnberg)'),
+  ('한양대학교 공학박사<br>IEEE Senior<br>前 계명대학교 부교수<br>前 삼성전자 모터선행개발그룹<br>前 Siemens AG (Germany Nürnberg)',
+   'Ph.D., Hanyang University<br>IEEE Senior<br>Former Associate Professor, Keimyung University<br>Formerly Samsung Electronics, Advanced Motor Development Group<br>Formerly Siemens AG (Germany Nürnberg)'),
   'dwkang@inu.ac.kr', 'ecsl'),
 ]
 
