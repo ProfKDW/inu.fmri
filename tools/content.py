@@ -354,10 +354,10 @@ PARTNERS = [
   [('퍼듀대학교', 'Purdue University', '대학원생 파견 및 연구 협력', 'Visiting graduate students and research collaboration'), ('테네시대학교', 'University of Tennessee', '대학원생 파견 및 연구 협력', 'Visiting graduate students and research collaboration')]),
 ]
 
-# 대외협력·행정 (people page). (name ko, name en), (title ko, title en)
-STAFF = [
- (('최종헌', 'Jong-Heon Choi'), ('산학중점교수', 'Industry-University Cooperation Professor')),
- (('한미현', 'Mi-Hyun Han'), ('연구원', 'Researcher')),
+# Faculty without a laboratory of their own (people page, after the lab PIs).
+# (photo file in assets/img or '', (name ko, name en), (title ko, title en), (bio ko, bio en))
+EXTRA_FACULTY = [
+ ('', ('최종헌 교수', 'Prof. Jong-Heon Choi'), ('산학중점교수', 'Industry-University Cooperation Professor'), ('', '')),
 ]
 
 HISTORY = [

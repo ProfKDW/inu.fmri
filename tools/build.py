@@ -626,15 +626,16 @@ people = ''.join(
     f'{lf(lid, "bio", t(*bio), "p")}<p class="c">{f_mail(lab(lid))}<br>{f_phone(lab(lid))}<br>{f_loc(lab(lid))}</p></div>'
     for p, n, r, bio, m, lid in FACULTY)
 rows = ''.join(f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{f_name(L)}</td><td>{f_total(L)}</td><td>{f_comp(L)}</td><td>{f_web(L)}</td></tr>' for L in LABS)
-staff_rows = ''.join(f'<tr><td><strong>{t(*n)}</strong></td><td>{t(*r)}</td></tr>' for n, r in STAFF)
+people += ''.join(
+    f'<div class="person">{img(p, n[1]) if p else f"<div class=\"ph\" aria-hidden=\"true\">{n[0][0]}</div>"}<h3>{t(*n)}</h3><p class="r">{t(*r)}</p>'
+    + (f'<p>{t(*bio)}</p>' if bio[0] else '') + '</div>'
+    for p, n, r, bio in EXTRA_FACULTY)
 page('people.html', ('교수진', 'Faculty'), f'''
 <div class="page"><div class="wrap">
   <section><h2 class="bar-h center">{t("참여 교수", "Institute Faculty")}</h2><div class="people">{people}</div></section>
   <section id="researchers"><h2 class="bar-h center">{t("연구원", "Researchers")}</h2>
     {kv("연구소소개_기본정보", "연구원 안내", "연구실별 구성원 현황입니다. 개별 소개는 각 연구실 웹사이트에서 볼 수 있습니다.", "Members by laboratory. Individual profiles are on each laboratory's website.", "p", ' style="text-align:center;margin:14px auto 20px"')}
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>{t("연구실", "Laboratory")}</th><th>{t("연구책임자", "Principal investigator")}</th><th>{t("인원", "Members")}</th><th>{t("구성", "Composition")}</th><th>{t("웹사이트", "Website")}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
-  <section id="staff"><h2 class="bar-h center">{t("대외협력·행정", "External Relations and Administration")}</h2>
-    <div class="tbl-wrap" style="max-width:640px;margin:16px auto 0"><table class="tbl"><thead><tr><th>{t("이름", "Name")}</th><th>{t("직위", "Position")}</th></tr></thead><tbody>{staff_rows}</tbody></table></div></section>
 </div></div>''', active='about', crumbs=[('about.html', ('연구소 소개', 'About Us'))])
 
 # ======================================================================== CENTERS
