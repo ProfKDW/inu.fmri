@@ -636,14 +636,17 @@ people += ''.join(
     for p, n, r, bio in EXTRA_FACULTY)
 _sum = {k: sum(m[k] for m in MEMBERS.values()) for k in ('phd', 'ms', 'ug')}
 _all = sum(_sum.values())
-total_row = (f'<tr><td><strong>{t("합계", "Total")}</strong></td><td></td><td><strong>{lf("all", "total", t(f"{_all}명", str(_all)))}</strong></td>'
-             f'<td>{lf("all", "comp", t(", ".join(f"{l} {_sum[k]}명" for k, l in [("phd", "박사과정"), ("ms", "석사과정"), ("ug", "학부연구생")] if _sum[k]), ", ".join(f"{_sum[k]} {l}" for k, l in [("phd", "Ph.D."), ("ms", "M.S."), ("ug", "undergraduate researchers")] if _sum[k])))}</td><td></td></tr>')
+_ck = ", ".join(f"{l} {_sum[k]}명" for k, l in [("phd", "박사과정"), ("ms", "석사과정"), ("ug", "학부연구생")] if _sum[k])
+_ce = ", ".join(f"{_sum[k]} {l}" for k, l in [("phd", "Ph.D."), ("ms", "M.S."), ("ug", "undergraduate researchers")] if _sum[k])
+th_pi = t("연구책임자", "Principal investigator") + " (" + lf("all", "pi", str(len(LABS))) + ")"
+th_n = t("인원", "Members") + " (" + lf("all", "total", str(_all)) + ")"
+th_c = t("구성", "Composition") + " (" + lf("all", "comp", t(_ck, _ce)) + ")"
 page('people.html', ('교수진', 'Faculty'), f'''
 <div class="page"><div class="wrap">
   <section><h2 class="bar-h center">{t("참여 교수", "Institute Faculty")}</h2><div class="people">{people}</div></section>
   <section id="researchers"><h2 class="bar-h center">{t("연구원", "Researchers")}</h2>
     {kv("연구소소개_기본정보", "연구원 안내", "연구실별 구성원 현황입니다. 개별 소개는 각 연구실 웹사이트에서 볼 수 있습니다.", "Members by laboratory. Individual profiles are on each laboratory's website.", "p", ' style="text-align:center;margin:14px auto 20px"')}
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>{t("연구실", "Laboratory")}</th><th>{t("연구책임자", "Principal investigator")}</th><th>{t("인원", "Members")}</th><th>{t("구성", "Composition")}</th><th>{t("웹사이트", "Website")}</th></tr></thead><tbody>{rows}</tbody><tfoot>{total_row}</tfoot></table></div></section>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>{t("연구실", "Laboratory")}</th><th>{th_pi}</th><th>{th_n}</th><th class="wrap">{th_c}</th><th>{t("웹사이트", "Website")}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 </div></div>''', active='about', crumbs=[('about.html', ('연구소 소개', 'About Us'))])
 
 # ======================================================================== CENTERS

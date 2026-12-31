@@ -168,11 +168,11 @@
 
   /* ---------- 구성원 (members) ---------- */
   function renderMembers(rows) {
-    var sum = [0, 0, 0];
+    var sum = [0, 0, 0], labsN = 0;
     rows.forEach(function (r) {
       var k = labKey(r['연구실']); if (!k || k === 'inst') return;
       var phd = num(r['박사과정']), ms = num(r['석사과정']), ug = num(r['학부연구생']) + num(r['학생연구원']);   /* 학생연구원 (old column) counts as 학부연구생 */
-      sum[0] += phd; sum[1] += ms; sum[2] += ug;
+      sum[0] += phd; sum[1] += ms; sum[2] += ug; labsN++;
       var total = phd + ms + ug;
       var ko = [], en = [];
       [[phd, '박사과정', 'Ph.D.'], [ms, '석사과정', 'M.S.'], [ug, '학부연구생', 'undergraduate researchers']]
@@ -186,7 +186,8 @@
     var all = sum[0] + sum[1] + sum[2], tk = [], te = [];   /* total row */
     [[sum[0], '박사과정', 'Ph.D.'], [sum[1], '석사과정', 'M.S.'], [sum[2], '학부연구생', 'undergraduate researchers']]
       .forEach(function (x) { if (x[0]) { tk.push(x[1] + ' ' + x[0] + '명'); te.push(x[0] + ' ' + x[2]); } });
-    each('[data-live-lab="all"][data-live-field="total"]', function (el) { el.innerHTML = bi(all + '명', String(all)); });
+    each('[data-live-lab="all"][data-live-field="total"]', function (el) { el.textContent = String(all); });
+    each('[data-live-lab="all"][data-live-field="pi"]', function (el) { el.textContent = String(labsN); });
     each('[data-live-lab="all"][data-live-field="comp"]', function (el) { el.innerHTML = bi(tk.join(', '), te.join(', ')); });
   }
 
